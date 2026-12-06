@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Download Eve Craft (Website)
+    url: https://alexmidrus.github.io/EveCraft-Releases/
+    about: Official landing page with direct downloads for Windows, macOS, and Linux
+  - name: GitHub Releases & Checksums
+    url: https://github.com/Alexmidrus/EveCraft-Releases/releases
+    about: Browse all published versions, changelogs, and SHA256SUMS.txt

@@ -1,0 +1,60 @@
+name: Bug Report
+description: Report a bug, calculation discrepancy, or crash in Eve Craft
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Windows (x64)
+        - macOS (Apple Silicon)
+        - Linux (x64)
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Eve Craft Version
+      description: Shown in Settings → Startup or Splash screen (e.g. v1.0.3-alpha)
+      placeholder: v1.0.3-alpha
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / Tab
+      options:
+        - Blueprints Calculator
+        - Update Prices / Price Profiles
+        - Production Analyzer
+        - LP Store
+        - Industry Profiles / Structures
+        - Character / Assets / EVE SSO
+        - Mining / PI / Shopping List
+        - Auto-Updater / Installer
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: Clear description of what went wrong and what you expected to happen.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Blueprint '...'
+        2. Set ME/TE and Facility '...'
+        3. Observe '...'
+    validations:
+      required: false

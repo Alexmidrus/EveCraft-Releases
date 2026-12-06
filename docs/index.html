@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eve Craft — EVE Online Industry & Market Calculator</title>
+  <meta name="description" content="Fast, cross-platform EVE Online industry, invention, reactions, LP Store, and market calculator for Windows, macOS Apple Silicon, and Linux." />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <img src="logo.png" alt="Eve Craft" width="28" height="28" />
+        <span>Eve Craft</span>
+      </a>
+      <nav class="nav">
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#platforms" data-i18n="navInstall">Install & Updates</a>
+        <a href="#faq" data-i18n="navFaq">FAQ</a>
+        <a href="https://github.com/Alexmidrus/EveCraft-Releases/releases" target="_blank" rel="noopener" data-i18n="navReleases">Releases</a>
+        <a href="https://github.com/Alexmidrus/EveCraft-Releases/issues" target="_blank" rel="noopener" data-i18n="navIssues">Issues</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ru">RU</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="badge-row">
+          <span class="status-pill">
+            <span class="status-dot"></span>
+            <span id="release-badge" data-i18n="loadingRelease">Loading latest release...</span>
+          </span>
+          <span class="meta-pill" data-i18n="heroCrossPlatform">Windows · macOS · Linux</span>
+        </div>
+
+        <h1 data-i18n="heroTitle">Precision EVE Online Industry &amp; Market Calculator</h1>
+        <p class="hero-sub" data-i18n="heroSubtitle">
+          Built as a fast, modern cross-platform desktop tool for manufacturing, invention, reactions, LP Store, mining, PI, and live market analysis — with verified in-game formulas and seamless Velopack auto-updates.
+        </p>
+
+        <div class="download-box">
+          <div class="primary-actions">
+            <a id="primary-download-btn" class="btn btn-primary" href="https://github.com/Alexmidrus/EveCraft-Releases/releases" target="_blank" rel="noopener">
+              <span id="primary-download-label" data-i18n="downloadLatest">Download Latest Release</span>
+              <span id="primary-download-meta" class="btn-meta"></span>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/Alexmidrus/EveCraft-Releases/releases" target="_blank" rel="noopener" data-i18n="allReleasesBtn">
+              All Releases &amp; Changelog
+            </a>
+          </div>
+
+          <div class="platform-links" id="platform-links">
+            <a id="dl-win" class="platform-chip" href="https://github.com/Alexmidrus/EveCraft-Releases/releases" target="_blank" rel="noopener">
+              <strong>Windows x64</strong>
+              <span class="chip-meta" id="dl-win-meta">Setup.exe</span>
+            </a>
+            <a id="dl-mac" class="platform-chip" href="https://github.com/Alexmidrus/EveCraft-Releases/releases" target="_blank" rel="noopener">
+              <strong>macOS Apple Silicon</strong>
+              <span class="chip-meta" id="dl-mac-meta">Setup.pkg</span>
+            </a>
+            <a id="dl-linux" class="platform-chip" href="https://github.com/Alexmidrus/EveCraft-Releases/releases" target="_blank" rel="noopener">
+              <strong>Linux x64</strong>
+              <span class="chip-meta" id="dl-linux-meta">.AppImage</span>
+            </a>
+            <a id="dl-sha" class="platform-chip platform-chip-subtle" href="https://github.com/Alexmidrus/EveCraft-Releases/releases" target="_blank" rel="noopener">
+              <strong>SHA256SUMS.txt</strong>
+              <span class="chip-meta" data-i18n="verifyChecksums">Checksums</span>
+            </a>
+          </div>
+
+          <p class="release-footnote" id="release-footnote" data-i18n="releaseFootnoteDefault">
+            No .NET runtime or administrator privileges required. Updates automatically in-app.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <h2 class="section-title" data-i18n="featuresTitle">Built for Serious Industrialists</h2>
+        <p class="section-lead" data-i18n="featuresLead">
+          Zero SQL queries inside calculation loops. All 4,000+ blueprints and market snapshots live in memory for instant recalculation.
+        </p>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3 data-i18n="f1Title">Topological DAG Blueprints</h3>
+            <p data-i18n="f1Desc">Aggregates 100% of intermediate component and reaction demand across the entire production tree before computing runs, excess, Build/Buy decisions, EIV, and Job Fees.</p>
+          </article>
+
+          <article class="card">
+            <h3 data-i18n="f2Title">Industry Profiles &amp; SDE Rigs</h3>
+            <p data-i18n="f2Desc">Assign up to 9 industry work types to dedicated NPC stations or Upwell structures with official CCP SDE rig filters and ESI public facility discovery.</p>
+          </article>
+
+          <article class="card">
+            <h3 data-i18n="f3Title">Production Analyzer</h3>
+            <p data-i18n="f3Desc">Parallel multi-core scanning across all publishable blueprints with optimal decryptor selection, 30-day market demand, liquidity grades, and customizable columns.</p>
+          </article>
+
+          <article class="card">
+            <h3 data-i18n="f4Title">ESI + Fuzzwork &amp; Price Profiles</h3>
+            <p data-i18n="f4Desc">Supports all 11 classic price types including Split Price, custom category-based Price Profiles, and strict compliance with CCP ESI caching and rate limits.</p>
+          </article>
+
+          <article class="card">
+            <h3 data-i18n="f5Title">LP Store, PI, Mining &amp; Ore Solver</h3>
+            <p data-i18n="f5Desc">Analyze LP offers with 30-day turnover and spike detection, manage Mining &amp; Planetary Interaction, export Shopping Lists, and run the built-in Convert to Ore optimizer.</p>
+          </article>
+
+          <article class="card">
+            <h3 data-i18n="f6Title">Seamless Auto-Updates &amp; Privacy</h3>
+            <p data-i18n="f6Desc">Compact Velopack delta updates keep Eve Craft current in two clicks without re-installing. All SQLite databases and EVE SSO tokens stay strictly local on your machine.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="platforms">
+      <div class="container">
+        <h2 class="section-title" data-i18n="installTitle">Installation &amp; Seamless Updates</h2>
+        <p class="section-lead" data-i18n="installLead">
+          Install once on your platform. Every future release is delivered directly inside Eve Craft via compact delta patches.
+        </p>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-kicker">Windows x64</div>
+            <h3 data-i18n="winTitle">One-Click Setup</h3>
+            <ol class="steps-list">
+              <li data-i18n="winStep1">Download and run <code>EveCraftApp-win-Setup.exe</code>.</li>
+              <li data-i18n="winStep2">If SmartScreen appears on first install, click <strong>More info → Run anyway</strong>.</li>
+              <li data-i18n="winStep3">Future updates download in-app and restart cleanly — no reinstall needed.</li>
+            </ol>
+          </article>
+
+          <article class="card">
+            <div class="card-kicker">macOS Apple Silicon</div>
+            <h3 data-i18n="macTitle">Native ARM64 App</h3>
+            <ol class="steps-list">
+              <li data-i18n="macStep1">Download <code>EveCraftApp-osx-Setup.pkg</code> (or portable <code>.zip</code>).</li>
+              <li data-i18n="macStep2">If Gatekeeper warns about an unsigned app, right-click → <strong>Open</strong> (or allow in Privacy &amp; Security).</li>
+              <li data-i18n="macStep3">Eve Craft updates its app bundle in-place from within the app.</li>
+            </ol>
+          </article>
+
+          <article class="card">
+            <div class="card-kicker">Linux x64</div>
+            <h3 data-i18n="linuxTitle">Self-Updating AppImage</h3>
+            <ol class="steps-list">
+              <li data-i18n="linuxStep1">Download <code>EveCraftApp-linux.AppImage</code>.</li>
+              <li data-i18n="linuxStep2">Run <code>chmod +x EveCraftApp-linux.AppImage</code> and launch.</li>
+              <li data-i18n="linuxStep3">In-app updates atomically replace the AppImage and relaunch.</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <h2 class="section-title" data-i18n="faqTitle">Frequently Asked Questions</h2>
+        <div class="faq-grid">
+          <article class="card">
+            <h3 data-i18n="faq1Q">Will updating overwrite my characters, profiles, or settings?</h3>
+            <p data-i18n="faq1A">No. Eve Craft stores its three SQLite databases (<code>sde.sqlite</code>, <code>market.sqlite</code>, <code>user.sqlite</code>) completely outside the application installation folder (<code>%LOCALAPPDATA%\EveCraft\data</code> on Windows, <code>~/Library/Application Support/EveCraft/data</code> on macOS, <code>~/.local/share/EveCraft/data</code> on Linux).</p>
+          </article>
+
+          <article class="card">
+            <h3 data-i18n="faq2Q">Why does Windows SmartScreen or macOS Gatekeeper show a warning?</h3>
+            <p data-i18n="faq2A">Eve Craft is a free community project distributed without paid code-signing certificates. Every release includes <code>SHA256SUMS.txt</code> so you can verify file integrity.</p>
+          </article>
+
+          <article class="card">
+            <h3 data-i18n="faq3Q">Does Eve Craft send my data or telemetry anywhere?</h3>
+            <p data-i18n="faq3A">Never. Network requests go only to official CCP ESI, CCP SDE, EVE Image Server, Fuzzwork Market API, and GitHub Releases (for update checks, which you can disable in Settings).</p>
+          </article>
+
+          <article class="card">
+            <h3 data-i18n="faq4Q">Where can I report bugs or suggest features?</h3>
+            <p data-i18n="faq4A">Open a structured ticket in the <a href="https://github.com/Alexmidrus/EveCraft-Releases/issues" target="_blank" rel="noopener">GitHub Issues</a> tracker with your OS and Eve Craft version.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>Eve Craft</strong> ·
+        <a href="https://github.com/Alexmidrus/EveCraft-Releases" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://github.com/Alexmidrus/EveCraft-Releases/releases" target="_blank" rel="noopener" data-i18n="navReleases">Releases</a> ·
+        <a href="https://github.com/Alexmidrus/EveCraft-Releases/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="footerLicense">License</a>
+      </p>
+      <p class="legal" data-i18n="ccpDisclaimer">
+        EVE Online and the EVE logo are the registered trademarks of CCP hf. All rights are reserved worldwide. Eve Craft is an independent third-party tool and is not endorsed by or affiliated with CCP hf.
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
