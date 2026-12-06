@@ -2,7 +2,7 @@
 
 All notable changes to **Eve Craft** are documented in this file.
 
-## [1.0.3-alpha] - 2026-12-07
+## [1.0.4-alpha] - 2026-12-07
 
 ### Added
 - Seamless in-app automatic updates powered by **Velopack** (delta updates on Windows, macOS Apple Silicon, and Linux).
