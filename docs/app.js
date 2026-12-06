@@ -61,9 +61,9 @@
       macStep3:
         "Eve Craft updates its app bundle in-place from within the app.",
       linuxTitle: "Self-Updating AppImage",
-      linuxStep1: "Download <code>EveCraftApp-linux.AppImage</code>.",
+      linuxStep1: "Download <code>EveCraftApp.AppImage</code>.",
       linuxStep2:
-        "Run <code>chmod +x EveCraftApp-linux.AppImage</code> and launch.",
+        "Run <code>chmod +x EveCraftApp.AppImage</code> and launch.",
       linuxStep3:
         "In-app updates atomically replace the AppImage and relaunch.",
       faqTitle: "Frequently Asked Questions",
@@ -141,9 +141,9 @@
       macStep3:
         "Eve Craft обновляет .app-пакет на месте прямо из интерфейса программы.",
       linuxTitle: "Самообновляемый AppImage",
-      linuxStep1: "Скачайте <code>EveCraftApp-linux.AppImage</code>.",
+      linuxStep1: "Скачайте <code>EveCraftApp.AppImage</code>.",
       linuxStep2:
-        "Выполните <code>chmod +x EveCraftApp-linux.AppImage</code> и запустите файл.",
+        "Выполните <code>chmod +x EveCraftApp.AppImage</code> и запустите файл.",
       linuxStep3:
         "Обновление внутри программы атомарно заменяет AppImage и перезапускает клиент.",
       faqTitle: "Частые вопросы",

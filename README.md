@@ -28,7 +28,7 @@ Grab the latest build from the **[Download Page](https://alexmidrus.github.io/Ev
 |---|---|---|
 | **Windows (x64)** | `EveCraftApp-win-Setup.exe` | Installs to user profile (`%LOCALAPPDATA%\EveCraftApp`), creates Start Menu & Desktop shortcuts, supports silent delta updates. |
 | **macOS (Apple Silicon)** | `EveCraftApp-osx-Setup.pkg` | Native ARM64 build. A portable `EveCraftApp-osx-Portable.zip` bundle is also provided. |
-| **Linux (x64)** | `EveCraftApp-linux.AppImage` | Run `chmod +x EveCraftApp-linux.AppImage` and launch directly. Supports in-place self-updates. |
+| **Linux (x64)** | `EveCraftApp.AppImage` | Run `chmod +x EveCraftApp.AppImage` and launch directly. Supports in-place self-updates. |
 
 Verify download integrity against `SHA256SUMS.txt` attached to every release.
 

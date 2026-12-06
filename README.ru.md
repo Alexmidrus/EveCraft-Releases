@@ -28,7 +28,7 @@
 |---|---|---|
 | **Windows (x64)** | `EveCraftApp-win-Setup.exe` | Устанавливается в профиль пользователя (`%LOCALAPPDATA%\EveCraftApp`), создаёт ярлыки и поддерживает бесшовные delta-обновления. |
 | **macOS (Apple Silicon)** | `EveCraftApp-osx-Setup.pkg` | Нативная сборка ARM64. Также доступен портативный архив `EveCraftApp-osx-Portable.zip`. |
-| **Linux (x64)** | `EveCraftApp-linux.AppImage` | Выполните `chmod +x EveCraftApp-linux.AppImage` и запустите. Поддерживает самообновление на месте. |
+| **Linux (x64)** | `EveCraftApp.AppImage` | Выполните `chmod +x EveCraftApp.AppImage` и запустите. Поддерживает самообновление на месте. |
 
 Контрольные суммы каждого релиза публикуются в файле `SHA256SUMS.txt`.
 
