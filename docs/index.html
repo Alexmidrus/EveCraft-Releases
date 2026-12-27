@@ -1,211 +1,391 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Eve Craft — EVE Online Industry & Market Calculator</title>
-  <meta name="description" content="Fast, cross-platform EVE Online industry, invention, reactions, LP Store, and market calculator for Windows, macOS Apple Silicon, and Linux." />
-  <link rel="icon" type="image/png" href="logo.png" />
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eve Craft — Калькулятор производства для EVE Online</title>
+<meta name="description" content="Eve Craft — быстрый калькулятор производства для EVE Online. Профили цен до 1 ISK, Build vs Buy, массовый анализатор чертежей и проекты вместо Excel для Windows, macOS и Linux.">
+<meta name="keywords" content="EVE Online, Eve Craft, калькулятор производства, EVE industry calculator, EVE ISK per Hour, IPH, Build vs Buy, SDE, blueprint calculator">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#121315">
+<link rel="canonical" href="https://alexmidrus.github.io/EveCraft-Releases/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexmidrus.github.io/EveCraft-Releases/">
+<meta property="og:site_name" content="Eve Craft">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Eve Craft — Калькулятор производства для EVE Online">
+<meta property="og:description" content="Строй то, что выгодно. Точная стоимость компонентов, профили цен до 1 ISK, Build vs Buy, массовый анализатор и проекты вместо Excel.">
+<meta property="og:image" content="https://alexmidrus.github.io/EveCraft-Releases/assets/screens/ru-main.png">
+<meta property="og:image:width" content="1490">
+<meta property="og:image:height" content="875">
+<meta property="og:image:alt" content="Интерфейс калькулятора производства Eve Craft для EVE Online">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Eve Craft — Калькулятор производства для EVE Online">
+<meta name="twitter:description" content="Строй то, что выгодно. Точная стоимость компонентов, профили цен до 1 ISK, Build vs Buy и проекты без Excel.">
+<meta name="twitter:image" content="https://alexmidrus.github.io/EveCraft-Releases/assets/screens/ru-main.png">
+<link rel="icon" type="image/png" href="assets/eve-craft.png?v=2">
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<link rel="apple-touch-icon" href="assets/eve-craft.png?v=2">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Eve Craft",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "softwareVersion": "1.11.2-alpha",
+  "inLanguage": ["ru", "en"],
+  "description": "Fast cross-platform industry calculator for EVE Online: precision price profiles, Build vs Buy, batch blueprint analyzer, and full production project management.",
+  "downloadUrl": "https://github.com/Alexmidrus/EveCraft-Releases/releases",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="#top">
-        <img src="logo.png" alt="Eve Craft" width="28" height="28" />
-        <span>Eve Craft</span>
+<div id="progress" aria-hidden="true"></div>
+<header id="topbar">
+  <div class="wrap header-inner">
+    <a href="#overview" class="brand" aria-label="Eve Craft"><img src="assets/eve-craft.png" width="64" height="64" alt="">EVE CRAFT</a>
+    <nav id="nav" aria-label="Меню">
+      <a href="#approach" data-en="How it works">Как это работает</a>
+      <a href="#features" data-en="Features">Возможности</a>
+      <a href="#about" data-en="About">О проекте</a>
+      <a href="#download" data-en="Download">Скачать</a>
+    </nav>
+    <div class="actions">
+      <button id="lang" aria-controls="languages" aria-expanded="false" aria-label="Язык"><span class="globe"></span><span id="lcode">RU</span><i class="down"></i></button>
+      <div id="languages" hidden><button lang="ru">Русский</button><button lang="en">English</button></div>
+      <span class="split"></span>
+      <button id="motion" aria-label="Приостановить анимацию"><span></span></button>
+      <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Меню"><i></i></button>
+    </div>
+  </div>
+</header>
+<main>
+<div class="universe" id="overview">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="hero">
+    <div class="intro">
+      <div class="kicker" data-en="Industry calculator for EVE Online">Калькулятор производства для EVE Online</div>
+      <h1><span data-en="Build what ">Строй то, что </span><em data-en="pays.">выгодно.</em></h1>
+      <p data-en="Pick any blueprint — Eve Craft calculates exact component costs, facility fees, and your net ISK profit before you start a single job.">Выберите чертёж — Eve Craft рассчитает точную стоимость компонентов, налоги структур и чистую прибыль в ISK ещё до запуска производства.</p>
+      <div class="buttons">
+        <a id="hero-download" class="primary" href="https://github.com/Alexmidrus/EveCraft-Releases/releases/download/v1.11.2-alpha/EveCraftApp-win-Setup.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg><span id="hero-download-label" data-en="Download Eve Craft">Скачать Eve Craft</span></a>
+        <a class="secondary" href="#download"><span data-en="Other OS">Другие ОС</span><span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <div class="stage">
+      <canvas id="flow" aria-hidden="true"></canvas>
+      <span class="inlet" data-en="Blueprints">Чертежи</span>
+      <button class="app zoom-trigger" data-screen="main">
+        <img src="assets/screens/ru-main.png" width="1490" height="875" fetchpriority="high" alt="Eve Craft">
+        <span class="app-hint" aria-hidden="true"><span class="expand"></span><span data-en="Inspect full interface">Рассмотреть интерфейс</span></span>
+      </button>
+      <span class="outlet"><span data-en="Products">Продукция</span> <b class="isk-tag">+ISK</b></span>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#approach" aria-hidden="true" tabindex="-1"><i></i></a>
+</div>
+
+<section id="approach">
+  <div class="wrap duo approach-duo">
+    <div class="duo-sticky" data-reveal>
+      <div class="kicker" data-en="01 / How it works">01 / Как это работает</div>
+      <h2 data-en="From setup to finished project.">От настройки до готового проекта.</h2>
+      <p class="approach-lead" data-en="Configure your economy once — Eve Craft then prices blueprints, spots cheaper market buys, and turns complex chains into clear tasks for your whole team.">Задайте параметры вашей экономики один раз — дальше Eve Craft сам просчитает чертежи, найдёт выгодные точки закупки и разложит производство на понятные задачи для всей команды.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar" data-reveal style="--d:0">
+        <span class="pillar-num" aria-hidden="true">01</span>
+        <div class="pillar-body">
+          <h3 data-en="Configure once, reuse everywhere">Настрой один раз — пользуйся постоянно</h3>
+          <p data-en="Build a setup tailored to your playstyle — from solo high-sec crafting to null-sec corporate pipelines:">Создайте производственную среду под любые задачи — от соло-крафта в хайсеке до корпоративной индустрии в нулях:</p>
+          <div class="setup-grid">
+            <div class="setup-item">
+              <strong data-en="Pilot team">Команда пилотов</strong>
+              <span data-en="Fine-tune every character involved in production — skills, implants, and slots tailored to your workflow.">Тонкая настройка персонажей, навыков и слотов под потребности любого производственника.</span>
+            </div>
+            <div class="setup-item">
+              <strong data-en="Price profiles to 1 ISK">Профили цен до 1 ISK</strong>
+              <span data-en="Atomic item categories with mixed hubs and order types — e.g. minerals at Jita Buy, moon mats at Amarr Sell — plus import/export hauling costs.">Атомарные категории с разными хабами (минералы по Jita Buy, мунматы по Amarr Sell) и учётом стоимости курьерки в нули и обратно.</span>
+            </div>
+            <div class="setup-item">
+              <strong data-en="Facility profiles">Профили структур</strong>
+              <span data-en="Copy in one station, invent in another system, build parts in a third — all rigs, indices, and taxes combined in one profile.">Копирование, инвент, компоненты и сборка на разных станциях и в разных системах — все риги, индексы и налоги в одном профиле.</span>
+            </div>
+            <div class="setup-item">
+              <strong data-en="Asset sets">Наборы ассетов</strong>
+              <span data-en="Select exact stations and containers holding your stock so you always know which materials or parts are missing.">Точный выбор станций и контейнеров с запасами, чтобы сразу видеть, каких ресурсов и компонентов не хватает для постройки.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pillar" data-reveal>
+        <span class="pillar-num" aria-hidden="true">02</span>
+        <div class="pillar-body">
+          <h3 data-en="One blueprint or thousands in seconds">Один чертёж или тысячи за секунды</h3>
+          <p data-en="Use the same setup to break down a single blueprint or evaluate every blueprint in the game in seconds. The engine computes exact costs, analyzes market demand, and suggests how many units to build.">Используйте свои профили для детального разбора одного чертежа или просчитайте сразу все чертежи в игре за считанные секунды. Алгоритм точно оценивает себестоимость, анализирует спрос рынка и подсказывает оптимальный объём постройки.</p>
+          <p data-en="T2 decryptor options and contract-only blueprints work out of the box — Eve Craft scans live contracts, filters out junk listings, and includes BPC prices in your build cost.">Подбор декрипторов для T2 и чертежи из контрактов работают из коробки — программа сама найдёт актуальные контракты, отсеет мусор и учтёт стоимость копий в расчёте.</p>
+          <div class="pillar-tags">
+            <span data-en="Batch analysis">Массовый расчёт</span>
+            <span data-en="Market demand">Спрос рынка</span>
+            <span data-en="T2 decryptors">Декрипторы T2</span>
+            <span data-en="BPC contracts">Контракты BPC</span>
+          </div>
+        </div>
+      </div>
+      <div class="pillar" data-reveal>
+        <span class="pillar-num" aria-hidden="true">03</span>
+        <div class="pillar-body">
+          <h3 data-en="Build vs Buy">Build vs Buy</h3>
+          <p data-en="The classic industrial dilemma: build components and reactions from scratch, or buy them ready-made? Eve Craft evaluates the full chain across routes, compares against live market orders, and tells you what pays to build versus buy.">Извечный вопрос производственника: строить компоненты и реакции самому с нуля или купить готовыми на рынке? Eve Craft просчитывает всю цепочку в разных вариантах, сравнивает с ордерами и сразу выдаёт точный ответ.</p>
+          <p data-en="When someone lists capital components on sell orders well below build cost, you will spot it immediately, buy them up, and feed the extra margin into your projects.">Если кто-то выставил капитальные компоненты по Sell-ордерам заметно дешевле их себестоимости — вы сразу это увидите, выкупите их и используете в своих проектах.</p>
+          <div class="pillar-tags">
+            <span data-en="Full raw-material chain">Полная цепочка до сырья</span>
+            <span data-en="Live sell orders">Реальные Sell-ордера</span>
+            <span data-en="Reactions & components">Реакции и компоненты</span>
+          </div>
+        </div>
+      </div>
+      <div class="pillar" data-reveal>
+        <span class="pillar-num" aria-hidden="true">04</span>
+        <div class="pillar-body">
+          <h3 data-en="Projects without spreadsheets">Проекты вместо Excel</h3>
+          <p data-en="Pricing a blueprint is only half the job — next you need to split lines across characters, supply resources, and track progress stage by stage. Eve Craft ships with a full project manager built to replace spreadsheets.">Просчитать чертёж — лишь полдела. Дальше нужно распределить линии по персонажам, выдать ресурсы и отслеживать этапы. В Eve Craft встроен полноценный менеджер проектов, полностью заменяющий таблицы Excel.</p>
+          <p data-en="Combine any number of items in a single project: Eve Craft assigns lines across your team, highlights missing materials, and turns the production tree into a TODO checklist you can tick off as jobs finish.">Объединяйте в один проект любое количество позиций: программа автоматически распределит линии по вашей команде, покажет нехватку материалов и разложит дерево производства в удобный TODO-лист.</p>
+          <div class="pillar-tags">
+            <span data-en="Auto slot assignment">Распределение по пилотам</span>
+            <span data-en="TODO task tree">Дерево задач TODO</span>
+            <span data-en="Multi-item projects">Мульти-проекты</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="features" class="wrap">
+  <div class="section-head" data-reveal>
+    <div class="kicker" data-en="02 / Features">02 / Возможности</div>
+    <h2 data-en="Power for veterans. Clarity from day one.">Мощь для профи. Простота для старта.</h2>
+    <p class="features-lead" data-en="From your first high-sec frigate to null-sec corporate pipelines — every tool in Eve Craft is built so you spend time earning ISK, not wrestling spreadsheets.">От первого фригата в хайсеке до корпоративных цепочек в нулях — каждый инструмент Eve Craft создан так, чтобы вы тратили время на прибыль, а не на таблицы.</p>
+  </div>
+  <div class="showcases">
+    <article class="showcase" data-gallery="prices" data-reveal>
+      <div class="showcase-copy">
+        <div class="card-head"><small data-en="Price profiles">Профили цен</small><span class="card-num" aria-hidden="true">01</span></div>
+        <h3 data-en="Precision pricing down to 1 ISK">Тонкая настройка цен до 1 ISK</h3>
+        <p data-en="All items are organized into atomic groups across three categories: raw materials (minerals, gas, moon mats, PI), intermediate components, and finished products. Pick a trade hub or player structure for each group, choose Buy, Sell, median or average price, enable import/export hauling, and set a percentage modifier — like −7% off Jita Buy for local buybacks.">Все предметы разложены по атомарным группам в трёх категориях: сырые материалы (минералы, газ, мунматы, планетарка), промежуточные компоненты и готовая продукция. Для каждой группы можно задать торговый хаб или структуру игроков, тип цены (Buy, Sell, медиана, средняя), импорт/экспорт с курьеркой и процентный модификатор — например, −7% от Jita Buy при скупке у игроков.</p>
+        <ul class="feat-points">
+          <li data-en="3 categories · atomic item groups">3 категории · атомарные группы товаров</li>
+          <li data-en="Trade hubs & player structures, Buy/Sell/median, % modifiers">Хабы и структуры игроков, Buy/Sell/медиана, % модификаторы</li>
+          <li data-en="Unlimited custom profiles with hauling included">Неограниченное число профилей с учётом логистики</li>
+        </ul>
+      </div>
+      <div class="showcase-media">
+        <button class="shot-frame zoom-trigger" data-gallery="prices" data-slide="0">
+          <img loading="lazy" src="assets/screens/ru-prices-profile.png" width="1490" height="875" alt="Настройка профиля цен и логистики">
+          <span class="open-pill" aria-hidden="true" data-en="Full screen ↗">На весь экран ↗</span>
+        </button>
+        <div class="shot-bar">
+          <span class="shot-caption" data-en="Price profile & hauling setup">Настройка профиля цен и логистики</span>
+          <div class="shot-controls">
+            <button class="shot-nav" data-dir="-1" aria-label="Предыдущий слайд">←</button>
+            <span class="shot-counter">1 / 2</span>
+            <button class="shot-nav" data-dir="1" aria-label="Следующий слайд">→</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="showcase reverse" data-gallery="blueprints" data-reveal>
+      <div class="showcase-copy">
+        <div class="card-head"><small data-en="Blueprints tab">Вкладка «Чертежи»</small><span class="card-num" aria-hidden="true">02</span></div>
+        <h3 data-en="Price any blueprint in seconds">Любой чертёж в игре — за секунды</h3>
+        <p data-en="Calculate any blueprint on the fly, swap price or facility profiles in a click, and toggle exactly what gets included in the math. See a full breakdown of every cost and projected profit at current prices — then send the setup straight into an existing or brand-new project.">Просчитайте на лету любой чертёж в игре, меняя профили цен и структур и выбирая, какие затраты учитывать. Максимально детальный расчёт сразу покажет все расходы и возможную прибыль по текущим ценам — а понравившийся вариант в один клик отправляется в существующий или новый проект.</p>
+        <ul class="feat-points">
+          <li data-en="Instant switching between price & facility profiles">Мгновенная смена профилей цен и структур</li>
+          <li data-en="Full breakdown of components, raw materials, taxes & fees">Детализация компонентов, сырья, налогов и пошлин</li>
+          <li data-en="One-click export to a new or existing project">Отправка расчёта в новый или текущий проект</li>
+        </ul>
+      </div>
+      <div class="showcase-media">
+        <button class="shot-frame zoom-trigger" data-gallery="blueprints" data-slide="0">
+          <img loading="lazy" src="assets/screens/ru-blueprints.png" width="1490" height="875" alt="Детальный расчёт чертежа">
+          <span class="open-pill" aria-hidden="true" data-en="Full screen ↗">На весь экран ↗</span>
+        </button>
+        <div class="shot-bar">
+          <span class="shot-caption" data-en="Detailed blueprint breakdown (Ishtar Blueprint)">Детальный расчёт чертежа (Ishtar Blueprint)</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="showcase" data-gallery="analyzer" data-reveal>
+      <div class="showcase-copy">
+        <div class="card-head"><small data-en="Production analyzer">Анализатор производства</small><span class="card-num" aria-hidden="true">03</span></div>
+        <h3 data-en="Find profitable batches that actually sell">Находите партии, которые реально продаются</h3>
+        <p data-en="Not sure what to build? Evaluate every blueprint in the game at once alongside live sales volume. Set your target days to sell and desired market share so you turn capital quickly instead of sitting on 1,000 ships for two years — then turn your top picks directly into a project.">Не знаете, что построить? Просчитайте разом все чертежи в игре вместе с анализом продаж. Задайте желаемое число дней на продажу и долю рынка, чтобы быстро оборачивать капитал, а не продавать 1000 кораблей два года — и сразу создайте проект из лучших позиций.</p>
+        <ul class="feat-points">
+          <li data-en="Batch calculation across thousands of blueprints in seconds">Массовый расчёт тысяч чертежей за секунды</li>
+          <li data-en="Batch sizing by target sales days & market share">Подбор размера партии по дням продаж и доле рынка</li>
+          <li data-en="Live price & volume charts right in the analyzer">Встроенные графики цены и объёмов продаж</li>
+        </ul>
+      </div>
+      <div class="showcase-media">
+        <button class="shot-frame zoom-trigger" data-gallery="analyzer" data-slide="0">
+          <img loading="lazy" src="assets/screens/ru-analyzer.png" width="1490" height="875" alt="Анализатор производства и график рынка">
+          <span class="open-pill" aria-hidden="true" data-en="Full screen ↗">На весь экран ↗</span>
+        </button>
+        <div class="shot-bar">
+          <span class="shot-caption" data-en="Batch analyzer with liquidity & sales chart">Массовый анализатор с ликвидностью и графиком продаж</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="showcase reverse" data-gallery="projects" data-reveal>
+      <div class="showcase-copy">
+        <div class="card-head"><small data-en="Projects">Проекты</small><span class="card-num" aria-hidden="true">04</span></div>
+        <h3 data-en="Your daily production handbook">Ежедневная настольная книга производственника</h3>
+        <p data-en="Turn plans into an interactive TODO tree: see what to buy and at what price, check blueprints already in your assets, and assign jobs across pilots based on their real skills. Track exact station transfers and review project economics with the minimum break-even selling price.">Проекты собирают цепочки работ в удобный TODO-лист: показывают, что и почём докупить, считают чертежи в ваших ассетах и распределяют задачи по команде с учётом реальных навыков каждого пилота. Отдельные вкладки показывают, куда и сколько материалов передать, а также экономику с минимальной ценой продажи в безубыток.</p>
+        <ul class="feat-points">
+          <li data-en="Expandable TODO job chains & skill-aware pilot assignment">Развёрнутое TODO-дерево работ и распределение по навыкам</li>
+          <li data-en="Logistics summary: which pilot, station, and hangar holds each item">Сводка логистики: кому, куда и откуда передать материалы</li>
+          <li data-en="Project economics & minimum break-even sell price">Экономика проекта и минимальная безубыточная цена</li>
+        </ul>
+      </div>
+      <div class="showcase-media">
+        <button class="shot-frame zoom-trigger" data-gallery="projects" data-slide="0">
+          <img loading="lazy" src="assets/screens/ru-proj-jobs.png" width="1490" height="875" alt="Дерево задач, линии и пилоты">
+          <span class="open-pill" aria-hidden="true" data-en="Full screen ↗">На весь экран ↗</span>
+        </button>
+        <div class="shot-bar">
+          <span class="shot-caption" data-en="Job tree, lines & pilot assignments">Дерево задач, линии и пилоты</span>
+          <div class="shot-controls">
+            <button class="shot-nav" data-dir="-1" aria-label="Предыдущий слайд">←</button>
+            <span class="shot-counter">1 / 4</span>
+            <button class="shot-nav" data-dir="1" aria-label="Следующий слайд">→</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="showcase" data-gallery="sde" data-reveal>
+      <div class="showcase-copy">
+        <div class="card-head"><small data-en="Automatic SDE updates">Автообновление SDE</small><span class="card-num" aria-hidden="true">05</span></div>
+        <h3 data-en="Independent from developer releases">Никакой зависимости от обновлений разработчика</h3>
+        <p data-en="New ships, blueprints, systems or recipe changes in EVE Online? You never have to wait for an app patch — launch Eve Craft to pull the latest official CCP SDE automatically. No gigabytes of bloat or unused icons: the app downloads and caches only the static data your calculations actually need.">В EVE Online вышли новые чертежи, системы или изменились рецепты? Не нужно ждать патч от разработчика — просто запустите Eve Craft, и программа сама подтянет актуальный официальный CCP SDE. Никаких гигабайтов лишних иконок и мусора: загружаются только компактные данные, реально нужные для расчётов.</p>
+        <ul class="feat-points">
+          <li data-en="Automatic sync with official CCP Tranquility SDE">Автосинхронизация с официальным CCP Tranquility SDE</li>
+          <li data-en="Zero bloat — only essential industry & market data">Никаких гигабайтов лишнего — только нужные данные</li>
+          <li data-en="Always ready on EVE Online patch day">Готовность к работе прямо в день патча EVE Online</li>
+        </ul>
+      </div>
+      <div class="showcase-media">
+        <button class="shot-frame zoom-trigger" data-gallery="sde" data-slide="0">
+          <img loading="lazy" src="assets/screens/ru-sde.png" width="1490" height="875" alt="Автоматическое обновление CCP SDE">
+          <span class="open-pill" aria-hidden="true" data-en="Full screen ↗">На весь экран ↗</span>
+        </button>
+        <div class="shot-bar">
+          <span class="shot-caption" data-en="Automatic CCP SDE synchronization">Автоматическая синхронизация CCP SDE</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+<section id="about" class="wrap duo about-duo">
+  <div class="duo-sticky" data-reveal>
+    <div class="kicker" data-en="03 / About Eve Craft">03 / О проекте</div>
+    <h2 data-en="Thank you, Zifrian!">Спасибо, Zifrian!</h2>
+    <p data-en="EVE ISK per Hour (IPH) inspired Eve Craft. We took the best ideas industrialists relied on for years and made a major leap forward — while never forgetting the developer who started it all.">Главным источником вдохновения для Eve Craft стал EVE ISK per Hour (IPH). Мы взяли лучшее, к чему привыкли производственники за годы работы, и сделали большой шаг вперёд — с искренней благодарностью к человеку, стоявшему у истоков этой идеи.</p>
+    <p data-en="The original IPH project is no longer actively developed, which is why Eve Craft was born: to carry that legacy into today’s EVE Online with modern speed, accuracy, and full project management.">Оригинальный проект IPH больше не развивается — именно это и стало причиной появления Eve Craft: продолжить дело под современную EVE Online с новой скоростью, точностью и полноценными проектами.</p>
+    <div class="pilot-card">
+      <div class="pilot">
+        <img class="pilot-avatar" src="assets/zifrian.png" width="56" height="56" alt="Zifrian">
+        <span class="pilot-meta">
+          <strong>Zifrian</strong>
+          <span data-en="Creator of EVE ISK per Hour · original project discontinued">Автор EVE ISK per Hour · проект больше не развивается</span>
+        </span>
+      </div>
+      <a class="iph-link" href="https://eveiph.github.io/" target="_blank" rel="noopener noreferrer">eveiph.github.io ↗</a>
+    </div>
+  </div>
+  <div class="story">
+    <div class="story-item" data-reveal>
+      <span class="story-tag" data-en="Philosophy">Философия</span>
+      <h3 data-en="Industry only — nothing else, ever">Только производство — и ничего лишнего</h3>
+      <p data-en="We put 100% of our focus on EVE Online industry. You will never get a bloated monster with a thousand half-baked tabs — no skill planner, no star map, no market-trading clutter. Ever. Everything related to manufacturing, reactions, invention and projects is polished to perfection instead.">Мы направляем все силы исключительно на производственные процессы EVE Online. Вы никогда не получите раздутого монстра с тысячей полудоделанных функций — никакого скилл-планера, звёздной карты или маркет-мусора. Но всё, что касается производства, реакций, инвента и проектов, доводится до совершенства.</p>
+    </div>
+    <div class="story-item" data-reveal>
+      <span class="story-tag" data-en="Accuracy">Точность</span>
+      <h3 data-en="Math verified 1-to-1 against the game">Расчёты, сверенные 1-в-1 с игровым клиентом</h3>
+      <p data-en="Our core goal is calculation accuracy that matches EVE Online itself. Component aggregation, EIV, job fees, rig bonuses, taxes, copying and invention are verified against the live client (Exequror, Megathron, Kronos) and backed by automated tests.">Наша главная цель — максимальное совпадение расчётов с реальными игровыми данными. Себестоимость, EIV, пошлины, бонусы ригов, налоги, копирование и инвент сверены с клиентом EVE Online (Exequror, Megathron, Kronos) и защищены автоматическими тестами.</p>
+    </div>
+    <div class="story-item" data-reveal>
+      <span class="story-tag" data-en="Speed">Скорость</span>
+      <h3 data-en="Fast, lightweight, zero 10-minute waits">Быстро и легко — без 10-минутных загрузок</h3>
+      <p data-en="Built on .NET 10 and Avalonia with no bloated dependencies, and benchmarked across every module. Blueprints, prices and market history are processed in parallel in memory with strict ESI cache discipline — no 10-minute price freezes and no wasted API calls.">Современный стек на .NET 10 и Avalonia без лишних библиотек и зависимостей, с постоянным тестированием производительности. Чертежи, цены и история продаж считаются параллельно в памяти, со строгим соблюдением кешей ESI — никаких 10-минутных загрузок цен и лишних запросов.</p>
+    </div>
+    <div class="story-item" data-reveal>
+      <span class="story-tag" data-en="Privacy & Platforms">Приватность и платформы</span>
+      <h3 data-en="Your data stays local — on Windows, macOS & Linux">Ваши данные только у вас — на любой ОС</h3>
+      <p data-en="Characters, assets, price profiles and projects live locally in SQLite on your machine — no external cloud servers and zero leaks of your industrial margins. One native desktop app runs natively on Windows, macOS (Apple Silicon) and Linux.">Персонажи, ассеты, профили цен и проекты хранятся локально в SQLite на вашем компьютере — никаких облачных серверов и утечек ваших производственных секретов. Один нативный клиент работает на Windows, macOS (Apple Silicon) и Linux.</p>
+    </div>
+  </div>
+</section>
+<section id="download" class="band">
+  <div class="wrap">
+    <div class="download-head" data-reveal>
+      <div class="kicker"><span data-en="Desktop app">Приложение для ПК</span> · <span id="app-version">v1.11.2-alpha</span></div>
+      <h2 data-en="Download Eve Craft">Скачать Eve Craft</h2>
+    </div>
+    <div class="systems">
+      <a class="sys-card" data-os="win" data-asset="EveCraftApp-win-Setup.exe" href="https://github.com/Alexmidrus/EveCraft-Releases/releases/download/v1.11.2-alpha/EveCraftApp-win-Setup.exe" data-reveal style="--d:0">
+        <span class="sys-top">
+          <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10.5 4.4v7.1H3V5.5zm8.6-1.25L21 3v8.5h-9.4V4.25zM3 12.5h7.5v7.1L3 18.5v-6zm8.6 0H21V21l-9.4-1.25V12.5z"/></svg>
+          <span class="sys-badge" data-en="Your system">Ваша система</span>
+        </span>
+        <h3>Windows <span>x64</span></h3>
+        <code>EveCraftApp-win-Setup.exe</code>
       </a>
-      <nav class="nav">
-        <a href="#features" data-i18n="navFeatures">Features</a>
-        <a href="#platforms" data-i18n="navInstall">Install & Updates</a>
-        <a href="#faq" data-i18n="navFaq">FAQ</a>
-        <a href="https://github.com/Alexmidrus/EveCraft-Releases/releases" target="_blank" rel="noopener" data-i18n="navReleases">Releases</a>
-        <a href="https://github.com/Alexmidrus/EveCraft-Releases/issues" target="_blank" rel="noopener" data-i18n="navIssues">Issues</a>
-      </nav>
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button type="button" class="lang-btn" data-lang="en">EN</button>
-        <button type="button" class="lang-btn" data-lang="ru">RU</button>
-      </div>
+      <a class="sys-card" data-os="mac" data-asset="EveCraftApp-osx-Setup.pkg" href="https://github.com/Alexmidrus/EveCraft-Releases/releases/download/v1.11.2-alpha/EveCraftApp-osx-Setup.pkg" data-reveal style="--d:1">
+        <span class="sys-top">
+          <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.5 12.6c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.6 0-1.6-.7-2.7-.7-1.4 0-2.7.8-3.4 2-1.5 2.5-.4 6.2 1 8.2.7 1 1.5 2.1 2.6 2 1 0 1.4-.7 2.7-.7s1.6.7 2.7.6c1.1 0 1.8-1 2.5-2 .8-1.1 1.1-2.2 1.1-2.3-.1 0-2.2-.8-2.2-3zm-2-6.3c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.5-1.2z"/></svg>
+          <span class="sys-badge" data-en="Your system">Ваша система</span>
+        </span>
+        <h3>macOS <span>Apple Silicon</span></h3>
+        <code>EveCraftApp-osx-Setup.pkg</code>
+      </a>
+      <a class="sys-card" data-os="linux" data-asset="EveCraftApp.AppImage" href="https://github.com/Alexmidrus/EveCraft-Releases/releases/download/v1.11.2-alpha/EveCraftApp.AppImage" data-reveal style="--d:2">
+        <span class="sys-top">
+          <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m7.5 9.5 3 2.5-3 2.5M12.5 14.5h4"/></svg>
+          <span class="sys-badge" data-en="Your system">Ваша система</span>
+        </span>
+        <h3>Linux <span>x64</span></h3>
+        <code>EveCraftApp.AppImage</code>
+      </a>
     </div>
-  </header>
-
-  <main id="top">
-    <section class="hero">
-      <div class="container hero-inner">
-        <div class="badge-row">
-          <span class="status-pill">
-            <span class="status-dot"></span>
-            <span id="release-badge" data-i18n="loadingRelease">Loading latest release...</span>
-          </span>
-          <span class="meta-pill" data-i18n="heroCrossPlatform">Windows · macOS · Linux</span>
-        </div>
-
-        <h1 data-i18n="heroTitle">Precision EVE Online Industry &amp; Market Calculator</h1>
-        <p class="hero-sub" data-i18n="heroSubtitle">
-          Built as a fast, modern cross-platform desktop tool for manufacturing, invention, reactions, LP Store, mining, PI, and live market analysis — with verified in-game formulas and seamless Velopack auto-updates.
-        </p>
-
-        <div class="download-box">
-          <div class="primary-actions">
-            <a id="primary-download-btn" class="btn btn-primary" href="https://github.com/Alexmidrus/EveCraft-Releases/releases" target="_blank" rel="noopener">
-              <span id="primary-download-label" data-i18n="downloadLatest">Download Latest Release</span>
-              <span id="primary-download-meta" class="btn-meta"></span>
-            </a>
-            <a class="btn btn-secondary" href="https://github.com/Alexmidrus/EveCraft-Releases/releases" target="_blank" rel="noopener" data-i18n="allReleasesBtn">
-              All Releases &amp; Changelog
-            </a>
-          </div>
-
-          <div class="platform-links" id="platform-links">
-            <a id="dl-win" class="platform-chip" href="https://github.com/Alexmidrus/EveCraft-Releases/releases" target="_blank" rel="noopener">
-              <strong>Windows x64</strong>
-              <span class="chip-meta" id="dl-win-meta">Setup.exe</span>
-            </a>
-            <a id="dl-mac" class="platform-chip" href="https://github.com/Alexmidrus/EveCraft-Releases/releases" target="_blank" rel="noopener">
-              <strong>macOS Apple Silicon</strong>
-              <span class="chip-meta" id="dl-mac-meta">Setup.pkg</span>
-            </a>
-            <a id="dl-linux" class="platform-chip" href="https://github.com/Alexmidrus/EveCraft-Releases/releases" target="_blank" rel="noopener">
-              <strong>Linux x64</strong>
-              <span class="chip-meta" id="dl-linux-meta">.AppImage</span>
-            </a>
-            <a id="dl-sha" class="platform-chip platform-chip-subtle" href="https://github.com/Alexmidrus/EveCraft-Releases/releases" target="_blank" rel="noopener">
-              <strong>SHA256SUMS.txt</strong>
-              <span class="chip-meta" data-i18n="verifyChecksums">Checksums</span>
-            </a>
-          </div>
-
-          <p class="release-footnote" id="release-footnote" data-i18n="releaseFootnoteDefault">
-            No .NET runtime or administrator privileges required. Updates automatically in-app.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="features">
-      <div class="container">
-        <h2 class="section-title" data-i18n="featuresTitle">Built for Serious Industrialists</h2>
-        <p class="section-lead" data-i18n="featuresLead">
-          Zero SQL queries inside calculation loops. All 4,000+ blueprints and market snapshots live in memory for instant recalculation.
-        </p>
-
-        <div class="grid-3">
-          <article class="card">
-            <h3 data-i18n="f1Title">Topological DAG Blueprints</h3>
-            <p data-i18n="f1Desc">Aggregates 100% of intermediate component and reaction demand across the entire production tree before computing runs, excess, Build/Buy decisions, EIV, and Job Fees.</p>
-          </article>
-
-          <article class="card">
-            <h3 data-i18n="f2Title">Industry Profiles &amp; SDE Rigs</h3>
-            <p data-i18n="f2Desc">Assign up to 9 industry work types to dedicated NPC stations or Upwell structures with official CCP SDE rig filters and ESI public facility discovery.</p>
-          </article>
-
-          <article class="card">
-            <h3 data-i18n="f3Title">Production Analyzer</h3>
-            <p data-i18n="f3Desc">Parallel multi-core scanning across all publishable blueprints with optimal decryptor selection, 30-day market demand, liquidity grades, and customizable columns.</p>
-          </article>
-
-          <article class="card">
-            <h3 data-i18n="f4Title">ESI + Fuzzwork &amp; Price Profiles</h3>
-            <p data-i18n="f4Desc">Supports all 11 classic price types including Split Price, custom category-based Price Profiles, and strict compliance with CCP ESI caching and rate limits.</p>
-          </article>
-
-          <article class="card">
-            <h3 data-i18n="f5Title">LP Store, PI, Mining &amp; Ore Solver</h3>
-            <p data-i18n="f5Desc">Analyze LP offers with 30-day turnover and spike detection, manage Mining &amp; Planetary Interaction, export Shopping Lists, and run the built-in Convert to Ore optimizer.</p>
-          </article>
-
-          <article class="card">
-            <h3 data-i18n="f6Title">Seamless Auto-Updates &amp; Privacy</h3>
-            <p data-i18n="f6Desc">Compact Velopack delta updates keep Eve Craft current in two clicks without re-installing. All SQLite databases and EVE SSO tokens stay strictly local on your machine.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="platforms">
-      <div class="container">
-        <h2 class="section-title" data-i18n="installTitle">Installation &amp; Seamless Updates</h2>
-        <p class="section-lead" data-i18n="installLead">
-          Install once on your platform. Every future release is delivered directly inside Eve Craft via compact delta patches.
-        </p>
-
-        <div class="grid-3">
-          <article class="card">
-            <div class="card-kicker">Windows x64</div>
-            <h3 data-i18n="winTitle">One-Click Setup</h3>
-            <ol class="steps-list">
-              <li data-i18n="winStep1">Download and run <code>EveCraftApp-win-Setup.exe</code>.</li>
-              <li data-i18n="winStep2">If SmartScreen appears on first install, click <strong>More info → Run anyway</strong>.</li>
-              <li data-i18n="winStep3">Future updates download in-app and restart cleanly — no reinstall needed.</li>
-            </ol>
-          </article>
-
-          <article class="card">
-            <div class="card-kicker">macOS Apple Silicon</div>
-            <h3 data-i18n="macTitle">Native ARM64 App</h3>
-            <ol class="steps-list">
-              <li data-i18n="macStep1">Download <code>EveCraftApp-osx-Setup.pkg</code> (or portable <code>.zip</code>).</li>
-              <li data-i18n="macStep2">If Gatekeeper warns about an unsigned app, right-click → <strong>Open</strong> (or allow in Privacy &amp; Security).</li>
-              <li data-i18n="macStep3">Eve Craft updates its app bundle in-place from within the app.</li>
-            </ol>
-          </article>
-
-          <article class="card">
-            <div class="card-kicker">Linux x64</div>
-            <h3 data-i18n="linuxTitle">Self-Updating AppImage</h3>
-            <ol class="steps-list">
-              <li data-i18n="linuxStep1">Download <code>EveCraftApp.AppImage</code>.</li>
-              <li data-i18n="linuxStep2">Run <code>chmod +x EveCraftApp.AppImage</code> and launch.</li>
-              <li data-i18n="linuxStep3">In-app updates atomically replace the AppImage and relaunch.</li>
-            </ol>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="faq">
-      <div class="container">
-        <h2 class="section-title" data-i18n="faqTitle">Frequently Asked Questions</h2>
-        <div class="faq-grid">
-          <article class="card">
-            <h3 data-i18n="faq1Q">Will updating overwrite my characters, profiles, or settings?</h3>
-            <p data-i18n="faq1A">No. Eve Craft stores its three SQLite databases (<code>sde.sqlite</code>, <code>market.sqlite</code>, <code>user.sqlite</code>) completely outside the application installation folder (<code>%LOCALAPPDATA%\EveCraft\data</code> on Windows, <code>~/Library/Application Support/EveCraft/data</code> on macOS, <code>~/.local/share/EveCraft/data</code> on Linux).</p>
-          </article>
-
-          <article class="card">
-            <h3 data-i18n="faq2Q">Why does Windows SmartScreen or macOS Gatekeeper show a warning?</h3>
-            <p data-i18n="faq2A">Eve Craft is a free community project distributed without paid code-signing certificates. Every release includes <code>SHA256SUMS.txt</code> so you can verify file integrity.</p>
-          </article>
-
-          <article class="card">
-            <h3 data-i18n="faq3Q">Does Eve Craft send my data or telemetry anywhere?</h3>
-            <p data-i18n="faq3A">Never. Network requests go only to official CCP ESI, CCP SDE, EVE Image Server, Fuzzwork Market API, and GitHub Releases (for update checks, which you can disable in Settings).</p>
-          </article>
-
-          <article class="card">
-            <h3 data-i18n="faq4Q">Where can I report bugs or suggest features?</h3>
-            <p data-i18n="faq4A">Open a structured ticket in the <a href="https://github.com/Alexmidrus/EveCraft-Releases/issues" target="_blank" rel="noopener">GitHub Issues</a> tracker with your OS and Eve Craft version.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-inner">
-      <p>
-        <strong>Eve Craft</strong> ·
-        <a href="https://github.com/Alexmidrus/EveCraft-Releases" target="_blank" rel="noopener">GitHub</a> ·
-        <a href="https://github.com/Alexmidrus/EveCraft-Releases/releases" target="_blank" rel="noopener" data-i18n="navReleases">Releases</a> ·
-        <a href="https://github.com/Alexmidrus/EveCraft-Releases/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="footerLicense">License</a>
-      </p>
-      <p class="legal" data-i18n="ccpDisclaimer">
-        EVE Online and the EVE logo are the registered trademarks of CCP hf. All rights are reserved worldwide. Eve Craft is an independent third-party tool and is not endorsed by or affiliated with CCP hf.
-      </p>
-    </div>
-  </footer>
-
-  <script src="app.js"></script>
+  </div>
+</section>
+</main>
+<footer class="wrap">
+  <a href="#overview" class="footer-brand"><img src="assets/eve-craft.png" width="38" height="38" alt=""><strong>EVE CRAFT</strong></a>
+  <small data-en="An independent fan project. EVE Online and its game assets belong to CCP Games.">Независимый фанатский проект. EVE Online и игровые материалы принадлежат CCP Games.</small>
+  <div class="footer-links">
+    <a class="social-link" href="https://github.com/Alexmidrus/EveCraft-Releases/releases" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.64-1.38-2.22-.26-4.55-1.14-4.55-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg><span>GitHub</span></a>
+    <a class="social-link" href="https://discord.gg/HPt5Umqmp" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.1.1 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.1 16.1 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09a.08.08 0 0 0-.07-.03c-1.5.26-2.93.71-4.27 1.33a.07.07 0 0 0-.03.03C1.97 9.44 1.22 13.42 1.59 17.35a.08.08 0 0 0 .03.06 18.08 18.08 0 0 0 5.44 2.76.08.08 0 0 0 .08-.03c.42-.58.79-1.19 1.11-1.84a.08.08 0 0 0-.04-.11 11.9 11.9 0 0 1-1.7-.81.08.08 0 0 1-.01-.13c.11-.09.23-.18.34-.27a.08.08 0 0 1 .08-.01c3.56 1.63 7.42 1.63 10.94 0a.08.08 0 0 1 .08.01c.11.09.23.18.34.27a.08.08 0 0 1-.01.13c-.54.32-1.11.59-1.7.81a.08.08 0 0 0-.04.11c.33.65.7 1.26 1.11 1.84a.08.08 0 0 0 .08.03 18.02 18.02 0 0 0 5.45-2.76.08.08 0 0 0 .03-.06c.44-4.56-.74-8.5-3.13-11.99a.06.06 0 0 0-.03-.03zM8.68 14.81c-1.07 0-1.95-.98-1.95-2.19s.86-2.19 1.95-2.19c1.1 0 1.97.99 1.95 2.19 0 1.21-.86 2.19-1.95 2.19zm6.64 0c-1.07 0-1.95-.98-1.95-2.19s.86-2.19 1.95-2.19c1.1 0 1.97.99 1.95 2.19 0 1.21-.85 2.19-1.95 2.19z"/></svg><span>Discord</span></a>
+    <a class="top-link" href="#overview" data-en="Back to top ↑">Наверх ↑</a>
+  </div>
+</footer>
+<dialog id="modal" class="zoom" aria-label="Интерфейс Eve Craft">
+  <div class="top"><strong id="screen-name" aria-live="polite"></strong><button id="prev">←</button><span id="position"></span><button id="next">→</button><button id="actual">Увеличить</button><button id="close" autofocus aria-label="Закрыть">×</button></div>
+  <div class="scroll" tabindex="0"><img alt="Eve Craft" src="assets/screens/ru-main.png"></div>
+</dialog>
+<script src="space.js"></script>
+<script src="ui.js"></script>
 </body>
 </html>
